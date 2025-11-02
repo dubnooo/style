@@ -1,0 +1,225 @@
+/* Глобальні стилі та шрифти */
+:root {
+    --primary-color: #ffb84d; /* Колір котячих лапок (Помаранчевий) */
+    --secondary-color: #6a62d0; /* Фіолетовий */
+    --success-color: #4CAF50;
+    --error-color: #F44336;
+    --font-main: 'Poppins', sans-serif;
+    --font-title: 'Pacifico', cursive;
+    --border-radius: 25px;
+    --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    --bg-gradient: linear-gradient(135deg, #f5f0e1, #ffe4e1); /* Світлий фон */
+}
+
+
+/* Тема: Світлий (за замовчуванням) */
+.light-theme {
+    --bg-gradient: linear-gradient(135deg, #f5f0e1, #ffe4e1);
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --text-color: #f5f4f4;
+}
+img{
+    width: 250px;
+    height: 250px;
+}
+
+
+
+/* Тема: Темний (альтернативний) */
+.dark-theme {
+    --bg-gradient: linear-gradient(135deg, #2c3e50, #1f2833);
+    --card-bg: rgba(44, 62, 80, 0.9);
+    --text-color: #ecf0f1;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    background: var(--bg-gradient);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+
+#quiz-wrapper {
+    width: 100%;
+    max-width: 600px;
+}
+
+
+/* Стилі для всіх екранів */
+.screen {
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+
+.hidden {
+    display: none;
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+
+.active {
+    display: block;
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* Загальні елементи */
+.cat-title {
+    font-family: var(--font-title);
+    font-size: 3em;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+
+.description {
+    font-size: 1.1em;
+    margin-bottom: 40px;
+}
+
+
+/* АНІМАЦІЯ: пульсуюча кнопка старту */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 184, 77, 0.7);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 25px rgba(255, 184, 77, 0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 184, 77, 0);
+    }
+}
+
+
+.start-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    font-size: 1.5em;
+    padding: 15px 30px;
+    margin-bottom: 20px;
+}
+
+
+.pulse-anim {
+    animation: pulse 2s infinite;
+}
+
+
+/* Стилі вікторини */
+.question-img {
+    width: 35%;
+    max-height: 550px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    border: 5px solid var(--primary-color);
+}
+
+
+.question-text {
+    font-size: 1.3em;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+
+.answer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+
+.btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+
+.answer-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    border: 2px solid var(--secondary-color);
+}
+
+
+.answer-btn:hover:not(:disabled) {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+
+/* Правильно/Неправильно */
+.correct {
+    background-color: var(--success-color) !important;
+    border-color: var(--success-color) !important;
+}
+
+
+.incorrect {
+    background-color: var(--error-color) !important;
+    border-color: var(--error-color) !important;
+}
+
+
+/* Прогрес-бар */
+.progress-bar-container {
+    height: 10px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: var(--primary-color);
+    transition: width 0.4s ease-in-out;
+}
+
+
+/* Екран результатів */
+.result-box h2 {
+    color: var(--primary-color);
+}
+
+
+.restart-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    margin-top: 20px;
+}
